@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075c43">
+<title>موزع الخميرة والزيتون</title>
+<style>
+:root{--g:#086b50;--g2:#0b8060;--orange:#ff9b4d;--red:#f01845;--blue:#08729a;--bg:#f4f7f6;--muted:#75827d;--line:#e2e9e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#21483c;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(130deg,#07583f,#0c8060);color:white;text-align:center;padding:20px 12px}
+header h1{margin:0 0 7px;font-size:24px}header p{margin:4px;font-size:13px;color:#d9eee6}
+main{max-width:850px;margin:auto;padding:14px}
+button,input{font:inherit}button{border:0;cursor:pointer;border-radius:12px;font-weight:bold;padding:12px}
+.homebuttons,.producttabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.tab{color:white;font-size:16px;padding:16px 8px;background:var(--g)}.tab.olive{background:#bf771f}.tab.selected{outline:3px solid #f6c38f;outline-offset:1px}
+.homebtn{background:#e8efec;color:#22624d}
+.hero{background:var(--orange);color:white;text-align:center;border-radius:19px;padding:23px 12px;margin-bottom:14px}
+.hero .total{font-size:48px;font-weight:bold;margin:8px}
+.hero .sub{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.stat{background:#fff;border-radius:15px;padding:15px 5px;text-align:center;box-shadow:0 3px 12px #173d3010}
+.stat small{display:block;color:#77847f;margin-bottom:8px}.stat strong{font-size:24px;color:#176b52}.stat strong.negative{color:#ed3553}
+.panel{background:#fff;border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 3px 13px #173d300c}
+.panel h3{margin:0 0 13px;color:#176b52;font-size:17px}
+input{width:100%;border:1px solid #d7dfdc;background:white;border-radius:12px;padding:13px;color:#24483d;outline:none;min-width:0}
+input:focus{border-color:#0b8965;box-shadow:0 0 0 3px #0b89651a}
+.addrow{display:grid;grid-template-columns:1fr 102px;gap:10px;align-items:center}
+.btn-green{background:var(--g);color:white}.btn-orange{background:#ffa24e;color:white}.btn-red{background:var(--red);color:white}.btn-blue{background:var(--blue);color:white}.btn-light{background:#eaf0ed;color:#285d4d}
+.search{margin:13px 0}
+.customer{border:1px solid #d9e0dd;border-radius:18px;padding:14px;margin:13px 0;background:white}
+.customerhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.name{font-weight:bold;font-size:17px;color:#176b52;overflow-wrap:anywhere}
+.status{font-size:12px;color:white;padding:8px 12px;border-radius:22px;white-space:nowrap}
+.status.ok{background:#079765}.status.no{background:#f01845}
+.unitbadge{background:#edf2f0;border-radius:25px;padding:8px 12px;font-size:13px;color:#24634e;white-space:nowrap}
+.fixedrow{background:#f7f9f8;padding:10px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;font-size:13px}
+.fixedrow input{width:90px;text-align:center;padding:9px}
+.diff{font-weight:bold;color:#e43c57;white-space:nowrap}.diff.pos{color:#16815c}
+.deliverrow{display:grid;grid-template-columns:128px 1fr;gap:10px;margin-bottom:11px}
+.orders{background:#f7f9f8;border-radius:12px;padding:10px;margin:10px 0}
+.orders h4{margin:0 0 8px;font-size:13px;color:#60736b}
+.order{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e8eeeb;font-size:12px}
+.order:last-child{border:0}
+.cardactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cardactions button{padding:13px 7px}
+.startday{width:100%;background:var(--red);color:#fff;padding:17px;font-size:16px;margin:12px 0 4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toolbar button{flex:1}
+.hidden{display:none!important}.product-popup{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--bg);width:100%;max-width:none;margin:0;padding:12px 12px 28px}.popup-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}.popup-top strong{color:var(--g)}.empty{text-align:center;color:#87948f;padding:20px}
+.note{font-size:12px;color:#74827d;line-height:1.7}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}
+.modalbox{width:min(480px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:18px}
+.modalbox h3{color:var(--g);margin:0 0 12px}.modalbox label{display:block;font-size:13px;margin:10px 0 5px}
+footer{text-align:center;background:#07583f;color:#dcece6;padding:15px;font-size:12px;margin-top:15px}
+@media(max-width:480px){main{padding:10px}.stats{gap:6px}.stat{padding:13px 3px}.stat strong{font-size:21px}.deliverrow{grid-template-columns:118px 1fr}.customer{padding:12px}.name{font-size:15px}}
+@media print{header,.homebuttons,.producttabs,.no-print,footer{display:none!important}body{background:white}.customer,.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>📦 موزّع المنتجات</h1><p>تطبيق إدارة وتوزيع الخميرة والزيتون</p><p>بسم الله توكلت على الله</p></header>
+<main>
+<section id="home">
+ <div class="homebuttons">
+  <button class="homebtn" onclick="openSettings()">⚙️ إعدادات الأثمنة</button>
+  <button class="homebtn" onclick="backup()">💾 نسخة احتياطية</button>
+ </div>
+ <div class="producttabs">
+  <button class="tab" onclick="openProduct('yeast')">🍞 الخميرة</button>
+  <button class="tab olive" onclick="openProduct('olive')">🫒 الزيتون</button>
+ </div>
+ <div class="hero"><div>📊 مجموع الوحدات الموزعة اليوم</div><div class="total" id="homeToday">0</div><div class="sub" id="homeUnits">0 علبة خميرة | 0 كلغ زيتون</div></div>
+ <div class="stats">
+  <div class="stat"><small>زبناء الخميرة</small><strong id="homeYC">0</strong></div>
+  <div class="stat"><small>زبناء الزيتون</small><strong id="homeOC">0</strong></div>
+  <div class="stat"><small>مجموع الديون</small><strong id="homeDebt">0.00</strong></div>
+ </div>
+ <div class="panel"><h3>📌 ملاحظة</h3><div class="note">افتح نافذة المنتوج لتسجيل الزبناء والتوزيعات. كل منتوج له زبناؤه وسجلاته وديونه بشكل مستقل.</div></div>
+</section>
+
+<section id="product" class="hidden">\n <div class="popup-top no-print"><strong id="popupHeading">نافذة المنتوج</strong><button class="btn-light" onclick="showHome()">✖ إغلاق النافذة</button></div>
+ <div class="producttabs">
+  <button id="yeastTab" class="tab" onclick="openProduct('yeast')">🍞 الخميرة</button>
+  <button id="oliveTab" class="tab olive" onclick="openProduct('olive')">🫒 الزيتون</button>
+ </div>
+ <div class="hero">
+  <div>📊 إجمالي الوحدات الموزعة اليوم</div>
+  <div class="total" id="dayTotal">0</div>
+  <div class="sub" id="dayUnit">علبة</div>
+  <div class="sub" id="debtSummary" style="margin-top:9px">لا توجد ديون معلقة ✅</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>الكمية الثابتة</small><strong id="fixedTotal">0</strong></div>
+  <div class="stat"><small>الموزع اليوم</small><strong id="distributedTotal">0</strong></div>
+  <div class="stat"><small>الفرق</small><strong id="differenceTotal">0</strong></div>
+ </div>
+ <div class="panel no-print">
+  <h3>➕ إضافة زبون جديد</h3>
+  <div class="addrow"><input id="newName" placeholder="اسم الزبون"><button class="btn-green" onclick="addCustomer()">إضافة</button></div>
+ </div>
+ <div class="panel no-print">
+  <h3>🔎 بحث عن زبون</h3><input id="search" class="search" placeholder="اكتب اسم الزبون..." oninput="renderCards()">
+ </div>
+ <div id="cards"></div>
+ <button class="startday no-print" onclick="startNewDay()">🔄 بدء يوم جديد (يحتفظ بديون غير الخالصين)</button>
+ <div class="toolbar no-print"><button class="btn-light" onclick="exportCSV()">📥 تصدير Excel CSV</button><button class="btn-light" onclick="window.print()">🖨️ طباعة</button><button class="btn-light" onclick="showHome()">🏠 الرئيسية</button></div>
+ <p class="note">عند بدء يوم جديد، يتم تصفير توزيع اليوم فقط. تبقى الديون المالية غير المؤداة محفوظة في سجل الزبون.</p>
+</section>
+</main>
+<footer>📞 تطبيق توزيع المنتجات</footer>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalBody"></div></div>
+<script>
+const DBKEY='mowazie_products_cards_v2';
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fresh=()=>({workDate:today(),prices:{yeast:0,olive:0},products:{yeast:{customers:[],orders:[]},olive:{customers:[],orders:[]}}});
+function load(){try{let d=JSON.parse(localStorage.getItem(DBKEY));if(d?.products?.yeast&&d?.products?.olive)return d}catch(e){}return fresh()}
+let db=load(),active='yeast';if(!db.workDate)db.workDate=today();
+const $=id=>document.getElementById(id),unit=p=>p==='yeast'?'علبة':'كلغ';
+const n=x=>Number(x)||0,fmt=x=>n(x).toLocaleString('ar-MA',{maximumFractionDigits:2}),cash=x=>n(x).toFixed(2);
+function save(){localStorage.setItem(DBKEY,JSON.stringify(db));renderHome();if(!$('product').classList.contains('hidden'))renderProduct()}
+function data(){return db.products[active]}
+function activeDate(){return db.workDate||today()}
+function ordersFor(id,dayOnly=false){return data().orders.filter(o=>o.customerId===id&&(!dayOnly||o.date===activeDate()))}
+function qtyFor(id,dayOnly=false){return ordersFor(id,dayOnly).reduce((s,o)=>s+n(o.qty),0)}
+function customerDebt(id){return data().orders.filter(o=>o.customerId===id).reduce((s,o)=>s+Math.max(0,n(o.qty)*n(o.unitPrice)-n(o.paid)),0)}
+function allDebt(p){return db.products[p].orders.reduce((s,o)=>s+Math.max(0,n(o.qty)*n(o.unitPrice)-n(o.paid)),0)}
+function renderHome(){let y=daySum('yeast'),o=daySum('olive');$('homeToday').textContent=fmt(y+o);$('homeUnits').textContent=fmt(y)+' علبة خميرة | '+fmt(o)+' كلغ زيتون';$('homeYC').textContent=db.products.yeast.customers.length;$('homeOC').textContent=db.products.olive.customers.length;$('homeDebt').textContent=cash(allDebt('yeast')+allDebt('olive'))+' DH'}
+function daySum(p){return db.products[p].orders.filter(x=>x.date===activeDate()).reduce((s,x)=>s+n(x.qty),0)}
+function showHome(){$('home').classList.remove('hidden');$('product').classList.add('hidden');$('product').classList.remove('product-popup');renderHome();window.scrollTo(0,0)}
+function openProduct(p){active=p;$('home').classList.add('hidden');$('product').classList.remove('hidden');$('product').classList.add('product-popup');$('popupHeading').textContent=p==='yeast'?'🍞 نافذة الخميرة':'🫒 نافذة الزيتون';$('yeastTab').classList.toggle('selected',p==='yeast');$('oliveTab').classList.toggle('selected',p==='olive');$('search').value='';renderProduct();window.scrollTo(0,0)}
+function renderProduct(){let customers=data().customers,distributed=daySum(active),fixed=customers.reduce((s,c)=>s+n(c.fixed),0);$('dayTotal').textContent=fmt(distributed);$('dayUnit').textContent=unit(active)+' موزعة اليوم';$('debtSummary').textContent=allDebt(active)>0?'الديون المعلقة: '+cash(allDebt(active))+' درهم ⚠️':'لا توجد ديون معلقة ✅';$('fixedTotal').textContent=fmt(fixed);$('distributedTotal').textContent=fmt(distributed);$('differenceTotal').textContent=fmt(distributed-fixed);renderCards()}
+function addCustomer(){let name=$('newName').value.trim();if(!name)return alert('أدخل اسم الزبون');data().customers.push({id:uid(),name,fixed:0});$('newName').value='';save()}
+function renderCards(){let q=($('search').value||'').toLowerCase().trim();let customers=data().customers.filter(c=>c.name.toLowerCase().includes(q));$('cards').innerHTML=customers.map(c=>cardHTML(c)).join('')||'<div class="panel empty">لا يوجد زبناء. أضف زبوناً جديداً من الأعلى.</div>'}
+function cardHTML(c){let orders=ordersFor(c.id,true),delivered=qtyFor(c.id,true),diff=delivered-n(c.fixed),isDone=delivered>=n(c.fixed),debt=customerDebt(c.id);
+return `<article class="customer">
+ <div class="customerhead"><div class="name">${esc(c.name)}</div><span class="unitbadge">${fmt(delivered)} ${unit(active)}</span><span class="status ${isDone?'ok':'no'}">${isDone?'خالص ✅':'غير خالص ⚠️'}</span></div>
+ <div class="fixedrow"><label style="margin:0">🔁 الكمية الثابتة:</label><input aria-label="الكمية الثابتة" type="number" min="0" step="0.01" value="${n(c.fixed)}" onchange="setFixed('${c.id}',this.value)"><span class="diff ${diff>=0?'pos':''}">${diff<0?'ناقص '+fmt(-diff):'زائد '+fmt(diff)} ⬇️</span></div>
+ <div class="deliverrow no-print"><button class="btn-orange" onclick="addOrder('${c.id}')">➕ إضافة</button><input id="qty-${c.id}" type="number" min="0" step="0.01" placeholder="عدد الوحدات"></div>
+ <div class="orders"><h4>📋 طلبات اليوم</h4>${orders.length?orders.map(o=>`<div class="order"><span>${o.time} — ${fmt(o.qty)} ${unit(active)}</span><span>${cash(n(o.qty)*n(o.unitPrice))} DH <button class="btn-red" style="padding:4px 7px;font-size:11px" onclick="deleteOrder('${o.id}')">حذف</button></span></div>`).join(''):'<div class="empty" style="padding:12px">لا توجد طلبات بعد</div>'}
+ <div class="order"><b>الدين المالي المتبقي</b><b>${cash(debt)} DH</b></div></div>
+ <div class="cardactions no-print"><button class="btn-red" onclick="deleteCustomer('${c.id}')">🗑️ حذف الزبون</button><button class="btn-blue" onclick="invoice('${c.id}')">🧾 فاتورة</button></div>
+ </article>`}
+function setFixed(id,v){let c=data().customers.find(x=>x.id===id);if(c){c.fixed=Math.max(0,n(v));save()}}
+function addOrder(id){let el=$('qty-'+id),q=n(el.value);if(q<=0)return alert('أدخل عدد الوحدات');data().orders.push({id:uid(),customerId:id,date:activeDate(),time:new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'}),qty:q,unitPrice:n(db.prices[active]),paid:0});save()}
+function deleteOrder(id){if(!confirm('حذف هذا الطلب؟'))return;data().orders=data().orders.filter(o=>o.id!==id);save()}
+function deleteCustomer(id){let c=data().customers.find(x=>x.id===id);if(!c)return;if(!confirm('حذف الزبون؟ ستبقى سجلاته المالية محفوظة في قاعدة البيانات.'))return;data().customers=data().customers.filter(x=>x.id!==id);save()}
+function invoice(id){let c=data().customers.find(x=>x.id===id);if(!c)return;let orders=data().orders.filter(o=>o.customerId===id),rows=orders.map(o=>`<tr><td>${o.date}</td><td>${o.time||''}</td><td>${fmt(o.qty)} ${unit(active)}</td><td>${cash(n(o.qty)*n(o.unitPrice))} DH</td><td>${cash(o.paid)} DH</td><td>${cash(Math.max(0,n(o.qty)*n(o.unitPrice)-n(o.paid)))} DH</td></tr>`).join('');showModal(`<h3>🧾 فاتورة الزبون: ${esc(c.name)}</h3><p>المنتوج: ${active==='yeast'?'الخميرة':'الزيتون'}</p><p>الكمية الثابتة: ${fmt(c.fixed)} ${unit(active)}</p><table style="width:100%;font-size:12px"><thead><tr><th>التاريخ</th><th>الوقت</th><th>الكمية</th><th>المجموع</th><th>المؤدى</th><th>الدين</th></tr></thead><tbody>${rows}</tbody></table><h3>الدين المتبقي: ${cash(customerDebt(id))} درهم</h3><button class="btn-green" onclick="window.print()">🖨️ طباعة الفاتورة</button> <button class="btn-light" onclick="closeModal()">إغلاق</button>`)}
+function startNewDay(){if(!confirm('تأكيد بدء يوم جديد؟ سيتم أرشفة توزيع اليوم وفتح يوم جديد، وستبقى جميع الديون المالية السابقة محفوظة.'))return;let d=new Date(activeDate()+'T12:00:00');d.setDate(d.getDate()+1);db.workDate=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save();alert('تم فتح يوم جديد بتاريخ '+db.workDate);}
+function openSettings(){showModal(`<h3>⚙️ إعدادات الأثمنة</h3><label>ثمن علبة الخميرة (درهم)</label><input id="setY" type="number" min="0" step=".01" value="${n(db.prices.yeast)}"><label>ثمن كيلو الزيتون (درهم)</label><input id="setO" type="number" min="0" step=".01" value="${n(db.prices.olive)}"><p class="note">يتم حفظ ثمن الوحدة وقت تسجيل الطلب حتى لا تتغير الديون القديمة عند تعديل الثمن.</p><button class="btn-green" onclick="saveSettings()">حفظ</button> <button class="btn-light" onclick="closeModal()">إلغاء</button>`)}
+function saveSettings(){db.prices.yeast=n($('setY').value);db.prices.olive=n($('setO').value);save();closeModal()}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-distribution.json';a.click();URL.revokeObjectURL(a.href)}
+function exportCSV(){let p=data(),lines=[['التاريخ','الزبون','المنتوج','الكمية','الثمن','المؤدى','الدين']];p.orders.forEach(o=>{let c=p.customers.find(x=>x.id===o.customerId);lines.push([o.date,c?.name||'محذوف',active==='yeast'?'الخميرة':'الزيتون',o.qty,o.unitPrice,o.paid,Math.max(0,n(o.qty)*n(o.unitPrice)-n(o.paid))])});let csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(active==='yeast'?'خميرة':'زيتون')+'-distribution.csv';a.click();URL.revokeObjectURL(a.href)}
+function showModal(s){$('modalBody').innerHTML=s;$('modal').classList.remove('hidden')}function closeModal(){$('modal').classList.add('hidden')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderHome();
+</script>
+</body></html>
